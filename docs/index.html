@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Documentación — CifraToken</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
+    <style>
+        /* ===== PANTALLA ===== */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f4f6f9;
+            color: #212529;
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            width: 260px;
+            background: #0d1b2a;
+            overflow-y: auto;
+            z-index: 1000;
+            padding-top: 1rem;
+        }
+
+        .sidebar .brand {
+            color: #fff;
+            font-weight: 700;
+            font-size: 1.1rem;
+            padding: 0 1rem 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, .15);
+            margin-bottom: .5rem;
+        }
+
+        .sidebar .nav-link {
+            color: rgba(255, 255, 255, .7);
+            font-size: .85rem;
+            padding: .35rem 1rem;
+            border-radius: .3rem;
+            margin: .1rem .5rem;
+        }
+
+        .sidebar .nav-link:hover,
+        .sidebar .nav-link.active {
+            color: #fff;
+            background: rgba(255, 255, 255, .12);
+        }
+
+        .sidebar .nav-section {
+            color: rgba(255, 255, 255, .4);
+            font-size: .7rem;
+            text-transform: uppercase;
+            letter-spacing: .08em;
+            padding: .6rem 1rem .2rem;
+        }
+
+        .main-content {
+            margin-left: 260px;
+            padding: 2rem;
+        }
+
+        .section-card {
+            background: #fff;
+            border-radius: .75rem;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, .07);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            font-weight: 700;
+            color: #0d6efd;
+            border-bottom: 2px solid #e9ecef;
+            padding-bottom: .5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .cover-section {
+            background: linear-gradient(135deg, #0d6efd, #0b1a3e);
+            color: #fff;
+            border-radius: .75rem;
+            padding: 3rem 2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        /* Diagrama de clases */
+        .uml-box {
+            border: 2px solid #0d6efd;
+            border-radius: .4rem;
+            display: inline-block;
+            min-width: 180px;
+            text-align: left;
+            background: #fff;
+        }
+
+        .uml-header {
+            background: #0d6efd;
+            color: #fff;
+            font-weight: 700;
+            text-align: center;
+            padding: .35rem .75rem;
+            font-size: .9rem;
+            letter-spacing: .5px;
+        }
+
+        .uml-section {
+            border-top: 1px solid #0d6efd;
+            padding: .4rem .75rem;
+            font-size: .8rem;
+            font-family: 'Courier New', monospace;
+            line-height: 1.7;
+        }
+
+        .uml-section span.priv {
+            color: #dc3545;
+        }
+
+        .uml-section span.pub {
+            color: #198754;
+        }
+
+        .uml-section span.type {
+            color: #6610f2;
+        }
+
+        .relation-line {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: .5rem;
+            font-size: .8rem;
+            color: #6c757d;
+            margin: .5rem 0;
+        }
+
+        /* Req badges */
+        .req-item {
+            border-left: 4px solid #0d6efd;
+            padding: .5rem 1rem;
+            margin-bottom: .5rem;
+            background: #f8f9fa;
+            border-radius: 0 .3rem .3rem 0;
+        }
+
+        .req-item.nf {
+            border-color: #198754;
+        }
+
+        /* DB table */
+        .db-table-head {
+            background: #0d6efd;
+            color: #fff;
+        }
+
+        /* Pantallas placeholder */
+        .screen-placeholder {
+            background: #e9ecef;
+            border: 2px dashed #adb5bd;
+            border-radius: .5rem;
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            color: #6c757d;
+        }
+
+        /* TOC */
+        .toc-item {
+            padding: .2rem 0;
+        }
+
+        .toc-num {
+            color: #0d6efd;
+            font-weight: 700;
+            margin-right: .5rem;
+        }
+
+        /* ===== IMPRESIÓN ===== */
+        @media print {
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            .sidebar,
+            .no-print {
+                display: none !important;
+            }
+
+            .main-content {
+                margin-left: 0 !important;
+                padding: 0 !important;
+            }
+
+            body {
+                background: #fff !important;
+                font-size: 11pt;
+            }
+
+            .section-card {
+                box-shadow: none !important;
+                border: 1px solid #dee2e6 !important;
+                page-break-inside: avoid;
+            }
+
+            .cover-section {
+                page-break-after: always;
+                -webkit-print-color-adjust: exact;
+            }
+
+            .page-break {
+                page-break-before: always;
+            }
+
+            .page-break-avoid {
+                page-break-inside: avoid;
+            }
+
+            h2,
+            h3 {
+                page-break-after: avoid;
+            }
+
+            table {
+                page-break-inside: avoid;
+            }
+
+            a {
+                color: inherit !important;
+                text-decoration: none !important;
+            }
+
+            .uml-diagram-wrap {
+                page-break-inside: avoid;
+            }
+
+            @page {
+                margin: 1.5cm 2cm;
+            }
+
+            @page :first {
+                margin-top: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ===== SIDEBAR (solo pantalla) ===== -->
+    <nav class="sidebar no-print">
+        <div class="brand"><i class="bi bi-shield-lock-fill me-2"></i>CifraToken — Docs</div>
+        <div class="nav-section">Proyecto</div>
+        <a href="#portada" class="nav-link"><i class="bi bi-file-earmark-text me-2"></i>Portada</a>
+        <a href="#toc" class="nav-link"><i class="bi bi-list-ol me-2"></i>Tabla de contenidos</a>
+        <div class="nav-section">Documentación</div>
+        <a href="#introduccion" class="nav-link"><i class="bi bi-info-circle me-2"></i>Introducción</a>
+        <a href="#objetivos" class="nav-link"><i class="bi bi-bullseye me-2"></i>Objetivos</a>
+        <a href="#requerimientos" class="nav-link"><i class="bi bi-card-checklist me-2"></i>Requerimientos</a>
+        <a href="#arquitectura" class="nav-link"><i class="bi bi-diagram-3 me-2"></i>Arquitectura</a>
+        <a href="#clases" class="nav-link"><i class="bi bi-boxes me-2"></i>Diagrama de clases</a>
+        <a href="#base-datos" class="nav-link"><i class="bi bi-database me-2"></i>Base de datos</a>
+        <a href="#tecnologias" class="nav-link"><i class="bi bi-cpu me-2"></i>Tecnologías</a>
+        <a href="#seguridad" class="nav-link"><i class="bi bi-shield-check me-2"></i>Seguridad</a>
+        <a href="#pantallas" class="nav-link"><i class="bi bi-display me-2"></i>Capturas del sistema</a>
+        <a href="#repositorio" class="nav-link"><i class="bi bi-github me-2"></i>Repositorio</a>
+        <a href="#conclusiones" class="nav-link"><i class="bi bi-check2-all me-2"></i>Conclusiones</a>
+    </nav>
+
+    <!-- ===== CONTENIDO PRINCIPAL ===== -->
+    <div class="main-content">
+
+        <!-- ===================== PORTADA ===================== -->
+        <section id="portada" class="cover-section">
+            <div class="mb-3"><i class="bi bi-shield-lock-fill" style="font-size:4rem;opacity:.9;"></i></div>
+            <h1 class="display-5 fw-bold mb-2">CifraToken</h1>
+            <h4 class="mb-4 opacity-75">Sistema Web de Cifrado, Almacenamiento y Recuperación de Texto mediante Token
+            </h4>
+            <hr style="border-color:rgba(255,255,255,.3);width:40%;margin:1.5rem auto;" />
+            <div class="row justify-content-center g-3 mb-4" style="max-width:600px;margin:0 auto;">
+                <div class="col-6 col-md-4">
+                    <div style="background:rgba(255,255,255,.12);border-radius:.5rem;padding:.75rem;">
+                        <div style="font-size:.75rem;opacity:.7;">ASIGNATURA</div>
+                        <div style="font-weight:600;">Desarrollo Web</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4">
+                    <div style="background:rgba(255,255,255,.12);border-radius:.5rem;padding:.75rem;">
+                        <div style="font-size:.75rem;opacity:.7;">AUTOR</div>
+                        <div style="font-weight:600;">[ Tu nombre aquí ]</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4">
+                    <div style="background:rgba(255,255,255,.12);border-radius:.5rem;padding:.75rem;">
+                        <div style="font-size:.75rem;opacity:.7;">FECHA</div>
+                        <div style="font-weight:600;">Abril 2026</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4">
+                    <div style="background:rgba(255,255,255,.12);border-radius:.5rem;padding:.75rem;">
+                        <div style="font-size:.75rem;opacity:.7;">VERSIÓN</div>
+                        <div style="font-weight:600;">1.0.0</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4">
+                    <div style="background:rgba(255,255,255,.12);border-radius:.5rem;padding:.75rem;">
+                        <div style="font-size:.75rem;opacity:.7;">SERVIDOR</div>
+                        <div style="font-weight:600;">localhost:80</div>
+                    </div>
+                </div>
+            </div>
+            <p class="opacity-60 small">Universidad / Institución &mdash; [ Nombre del docente ]</p>
+        </section>
+
+        <!-- ===================== TABLA DE CONTENIDOS ===================== -->
+        <section id="toc" class="section-card page-break-avoid">
+            <h2 class="section-title"><i class="bi bi-list-ol me-2"></i>Tabla de Contenidos</h2>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="toc-item"><span class="toc-num">1.</span> Introducción</div>
+                    <div class="toc-item"><span class="toc-num">2.</span> Objetivos</div>
+                    <div class="toc-item"><span class="toc-num">3.</span> Requerimientos del sistema</div>
+                    <div class="ms-3">
+                        <div class="toc-item text-muted small"><span class="toc-num">3.1</span> Requerimientos
+                            funcionales</div>
+                        <div class="toc-item text-muted small"><span class="toc-num">3.2</span> Requerimientos no
+                            funcionales</div>
+                    </div>
+                    <div class="toc-item"><span class="toc-num">4.</span> Arquitectura del sistema</div>
+                    <div class="toc-item"><span class="toc-num">5.</span> Diagrama de clases</div>
+                    <div class="toc-item"><span class="toc-num">6.</span> Diseño de base de datos</div>
+                </div>
+                <div class="col-md-6">
+                    <div class="toc-item"><span class="toc-num">7.</span> Tecnologías utilizadas</div>
+                    <div class="toc-item"><span class="toc-num">8.</span> Seguridad implementada</div>
+                    <div class="toc-item"><span class="toc-num">9.</span> Capturas del sistema funcionando</div>
+                    <div class="ms-3">
+                        <div class="toc-item text-muted small"><span class="toc-num">9.1</span> Registro e inicio de
+                            sesión</div>
+                        <div class="toc-item text-muted small"><span class="toc-num">9.2</span> Cifrado de texto</div>
+                        <div class="toc-item text-muted small"><span class="toc-num">9.3</span> Descifrado con token
+                        </div>
+                        <div class="toc-item text-muted small"><span class="toc-num">9.4</span> Historial personal</div>
+                    </div>
+                    <div class="toc-item"><span class="toc-num">10.</span> URL del repositorio</div>
+                    <div class="toc-item"><span class="toc-num">11.</span> Conclusiones</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== 1. INTRODUCCIÓN ===================== -->
+        <section id="introduccion" class="section-card page-break">
+            <h2 class="section-title"><i class="bi bi-info-circle-fill me-2"></i>1. Introducción</h2>
+            <p>
+                <strong>CifraToken</strong> es una aplicación web desarrollada en <strong>PHP 8</strong> con base de
+                datos
+                <strong>MySQL 8</strong> y frontend en <strong>Bootstrap 5</strong>, que permite a los usuarios
+                cifrar texto libre mediante el algoritmo <strong>AES-256-CBC</strong>, almacenarlo de forma segura
+                y generar un <strong>token único SHA-256</strong> para su posterior recuperación.
+            </p>
+            <p>
+                El sistema está orientado a la privacidad individual: cada usuario autenticado únicamente puede
+                visualizar y recuperar los textos que él mismo ha cifrado. Se lleva un historial detallado de
+                cada intento de descifrado, registrando el token utilizado, el texto recuperado, el autor y la
+                fecha y hora exacta del intento.
+            </p>
+            <div class="row g-3 mt-2">
+                <div class="col-md-4">
+                    <div class="p-3 rounded border bg-light text-center">
+                        <i class="bi bi-lock-fill text-primary mb-2" style="font-size:1.8rem;"></i>
+                        <div class="fw-bold">Cifrado AES-256</div>
+                        <div class="text-muted small">Estándar de cifrado simétrico de 256 bits</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-3 rounded border bg-light text-center">
+                        <i class="bi bi-key-fill text-warning mb-2" style="font-size:1.8rem;"></i>
+                        <div class="fw-bold">Token SHA-256</div>
+                        <div class="text-muted small">Identificador único de 64 caracteres hexadecimales</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-3 rounded border bg-light text-center">
+                        <i class="bi bi-person-lock text-success mb-2" style="font-size:1.8rem;"></i>
+                        <div class="fw-bold">Acceso personal</div>
+                        <div class="text-muted small">Historial privado por usuario autenticado</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== 2. OBJETIVOS ===================== -->
+        <section id="objetivos" class="section-card page-break-avoid">
+            <h2 class="section-title"><i class="bi bi-bullseye me-2"></i>2. Objetivos</h2>
+            <h5 class="fw-semibold mb-3">Objetivo General</h5>
+            <p class="req-item">
+                Desarrollar una aplicación web que permita a los usuarios cifrar textos, almacenarlos de forma
+                segura y recuperarlos mediante un token único, manteniendo un historial privado de sus actividades.
+            </p>
+            <h5 class="fw-semibold mb-3 mt-4">Objetivos Específicos</h5>
+            <div class="req-item">Implementar autenticación de usuarios con registro, inicio de sesión y cierre de
+                sesión seguros.</div>
+            <div class="req-item">Aplicar cifrado simétrico AES-256-CBC con vector de inicialización (IV) aleatorio por
+                cada texto.</div>
+            <div class="req-item">Generar tokens únicos SHA-256 como identificadores de acceso para cada texto cifrado.
+            </div>
+            <div class="req-item">Almacenar los datos cifrados junto con su IV y token en una base de datos relacional
+                MySQL.</div>
+            <div class="req-item">Registrar automáticamente cada intento de descifrado en el historial personal del
+                usuario.</div>
+            <div class="req-item">Garantizar que cada usuario solo pueda acceder a sus propios datos cifrados.</div>
+        </section>
+
+        <!-- ===================== 3. REQUERIMIENTOS ===================== -->
+        <section id="requerimientos" class="section-card page-break">
+            <h2 class="section-title"><i class="bi bi-card-checklist me-2"></i>3. Requerimientos del Sistema</h2>
+
+            <h5 class="fw-semibold mb-3">3.1 Requerimientos Funcionales</h5>
+            <div class="table-responsive mb-4">
+                <table class="table table-bordered table-sm align-middle">
+                    <thead class="db-table-head">
+                        <tr>
+                            <th style="width:80px;">ID</th>
+                            <th style="width:200px;">Nombre</th>
+                            <th>Descripción</th>
+                            <th style="width:100px;">Prioridad</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="fw-bold text-primary">RF-01</td>
+                            <td>Registro de usuario</td>
+                            <td>El sistema debe permitir que nuevos usuarios se registren proporcionando nombre, correo
+                                electrónico y contraseña. El correo debe ser único y la contraseña se almacena con hash
+                                bcrypt.</td>
+                            <td><span class="badge bg-danger">Alta</span></td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold text-primary">RF-02</td>
+                            <td>Inicio de sesión</td>
+                            <td>El sistema debe autenticar a los usuarios mediante correo y contraseña. Se regenera el
+                                ID de sesión tras el login para prevenir fijación de sesión.</td>
+                            <td><span class="badge bg-danger">Alta</span></td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold text-primary">RF-03</td>
+                            <td>Cierre de sesión</td>
+                            <td>El usuario puede cerrar sesión en cualquier momento. El sistema destruye completamente
+                                la sesión activa.</td>
+                            <td><span class="badge bg-danger">Alta</span></td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold text-primary">RF-04</td>
+                            <td>Cifrado de texto</td>
+                            <td>El usuario autenticado puede ingresar texto libre. El sistema lo cifra con AES-256-CBC
+                                usando una clave secreta y un IV aleatorio por cada cifrado.</td>
+                            <td><span class="badge bg-danger">Alta</span></td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold text-primary">RF-05</td>
+                            <td>Generación de token</td>
+                            <td>Por cada texto cifrado, el sistema genera un token único de 64 caracteres hexadecimales
+                                (SHA-256 sobre valores aleatorios + timestamp). El token se muestra al usuario para que
+                                lo guarde.</td>
+                            <td><span class="badge bg-danger">Alta</span></td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold text-primary">RF-06</td>
+                            <td>Almacenamiento cifrado</td>
+                            <td>El sistema almacena en base de datos: el texto cifrado, el texto original, el token, el
+                                IV y el propietario.</td>
+                            <td><span class="badge bg-danger">Alta</span></td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold text-primary">RF-07</td>
+                            <td>Descifrado por token</td>
+                            <td>El usuario puede ingresar un token para recuperar el texto original. Solo puede
+                                descifrar tokens que le pertenecen. El sistema muestra: texto descifrado, autor y token
+                                utilizado.</td>
+                            <td><span class="badge bg-danger">Alta</span></td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold text-primary">RF-08</td>
+                            <td>Registro de intentos</td>
+                            <td>Cada intento de descifrado (exitoso o fallido) se registra automáticamente con: token
+                                usado, texto original (si aplica), resultado del intento y fecha/hora.</td>
+                            <td><span class="badge bg-danger">Alta</span></td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold text-primary">RF-09</td>
+                            <td>Historial personal</td>
+                            <td>Cada usuario puede ver su historial privado, dividido en: (a) intentos de descifrado y
+                                (b) textos cifrados creados. Solo ve sus propios registros.</td>
+                            <td><span class="badge bg-danger">Alta</span></td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold text-primary">RF-10</td>
+                            <td>Filtro de búsqueda</td>
+                            <td>El historial incluye un campo de búsqueda en tiempo real para filtrar registros por
+                                cualquier columna.</td>
+                            <td><span class="badge bg-warning text-dark">Media</span></td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold text-primary">RF-11</td>
+                            <td>Copiar token/texto</td>
+                            <td>El sistema proporciona botones para copiar al portapapeles el token generado y el texto
+                                descifrado.</td>
+                            <td><span class="badge bg-secondary">Baja</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h5 class="fw-semibold mb-3">3.2 Requerimientos No Funcionales</h5>
+            <div class="table-responsive">
+                <table class="table table-bordered table-sm align-middle">
+                    <thead style="background:#198754;color:#fff;">
+                        <tr>
+                            <th style="width:80px;">ID</th>
+                            <th style="width:200px;">Categoría</th>
+                            <th>Descripción</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="fw-bold text-success">RNF-01</td>
+                            <td>Seguridad</td>
+                            <td>Las contraseñas se almacenan con hash bcrypt (cost factor 10). Los textos se cifran con
+                                AES-256-CBC. Se usan prepared statements PDO para prevenir inyección SQL. Todas las
+                                salidas se escapan con <code>htmlspecialchars()</code>.</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold text-success">RNF-02</td>
+                            <td>Privacidad</td>
+                            <td>Un usuario no puede acceder al historial ni a los textos cifrados de otro usuario. La
+                                consulta de descifrado filtra por <code>usuario_id</code> de la sesión activa.</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold text-success">RNF-03</td>
+                            <td>Usabilidad</td>
+                            <td>La interfaz es responsive con Bootstrap 5, compatible con dispositivos móviles, tabletas
+                                y escritorio. Incluye retroalimentación visual inmediata (alertas, badges de estado,
+                                animaciones).</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold text-success">RNF-04</td>
+                            <td>Rendimiento</td>
+                            <td>El cifrado/descifrado se ejecuta en memoria sin archivos temporales. Las consultas SQL
+                                utilizan índices en las claves primarias y el campo <code>token</code> (UNIQUE).</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold text-success">RNF-05</td>
+                            <td>Mantenibilidad</td>
+                            <td>La aplicación está organizada en capas: configuración (<code>config/</code>),
+                                autenticación (<code>auth/</code>), lógica de negocio (<code>app/</code>), componentes
+                                reutilizables (<code>includes/</code>) y estilos (<code>assets/</code>).</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold text-success">RNF-06</td>
+                            <td>Disponibilidad</td>
+                            <td>La aplicación corre sobre servidor web (PHP built-in server o Apache) y MySQL Server,
+                                disponible en la red local del servidor.</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold text-success">RNF-07</td>
+                            <td>Integridad</td>
+                            <td>La base de datos usa claves foráneas con <code>ON DELETE CASCADE</code> para mantener
+                                consistencia referencial entre usuarios, textos cifrados e historial.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ===================== 4. ARQUITECTURA ===================== -->
+        <section id="arquitectura" class="section-card page-break">
+            <h2 class="section-title"><i class="bi bi-diagram-3-fill me-2"></i>4. Arquitectura del Sistema</h2>
+            <p>La aplicación sigue una arquitectura <strong>MVC simplificada</strong> (Model-View-Controller) organizada
+                en capas bien definidas:</p>
+
+            <div class="row g-3 mb-4">
+                <div class="col-md-4">
+                    <div class="p-3 border rounded h-100" style="border-left:4px solid #0d6efd !important;">
+                        <h6 class="fw-bold text-primary"><i class="bi bi-display me-1"></i>Vista (Frontend)</h6>
+                        <ul class="small mb-0 ps-3">
+                            <li>HTML5 + Bootstrap 5.3</li>
+                            <li>Bootstrap Icons</li>
+                            <li>CSS personalizado</li>
+                            <li>JavaScript vanilla</li>
+                            <li>Clipboard API</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-3 border rounded h-100" style="border-left:4px solid #198754 !important;">
+                        <h6 class="fw-bold text-success"><i class="bi bi-gear me-1"></i>Controlador (Backend)</h6>
+                        <ul class="small mb-0 ps-3">
+                            <li>PHP 8.3</li>
+                            <li>Sesiones PHP</li>
+                            <li>OpenSSL (AES-256)</li>
+                            <li>Funciones hash SHA-256</li>
+                            <li>Guards de autenticación</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-3 border rounded h-100" style="border-left:4px solid #6f42c1 !important;">
+                        <h6 class="fw-bold" style="color:#6f42c1;"><i class="bi bi-database me-1"></i>Modelo (Datos)
+                        </h6>
+                        <ul class="small mb-0 ps-3">
+                            <li>MySQL 8.0</li>
+                            <li>PDO + Prepared Statements</li>
+                            <li>3 tablas relacionales</li>
+                            <li>Claves foráneas InnoDB</li>
+                            <li>UTF-8 mb4</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <h5 class="fw-semibold mb-3">Estructura de archivos del proyecto</h5>
+            <pre class="bg-dark text-light p-3 rounded small" style="line-height:1.8;">decifrar_token/
+├── <span style="color:#79d9f1;">index.php</span>                  ← Punto de entrada (redirige según sesión)
+├── <span style="color:#ffc107;">schema.sql</span>                 ← Definición de base de datos MySQL
+│
+├── <span style="color:#79d9f1;">config/</span>
+│   └── <span style="color:#79d9f1;">db.php</span>               ← Conexión PDO + constante ENCRYPTION_KEY
+│
+├── <span style="color:#79d9f1;">auth/</span>
+│   ├── <span style="color:#79d9f1;">login.php</span>            ← Autenticación (POST: valida, crea sesión)
+│   ├── <span style="color:#79d9f1;">register.php</span>         ← Registro (POST: valida, genera hash bcrypt)
+│   └── <span style="color:#79d9f1;">logout.php</span>           ← Destruye sesión → redirige a login
+│
+├── <span style="color:#79d9f1;">app/</span>
+│   ├── <span style="color:#79d9f1;">encrypt.php</span>          ← Cifrado AES + generación de token
+│   ├── <span style="color:#79d9f1;">decrypt.php</span>          ← Descifrado por token + registro de intento
+│   └── <span style="color:#79d9f1;">history.php</span>          ← Historial personal (2 pestañas)
+│
+├── <span style="color:#79d9f1;">includes/</span>
+│   ├── <span style="color:#79d9f1;">auth_guard.php</span>       ← Middleware de autenticación (guard)
+│   ├── <span style="color:#79d9f1;">header.php</span>           ← DOCTYPE, &lt;head&gt;, &lt;body&gt;
+│   ├── <span style="color:#79d9f1;">navbar.php</span>           ← Barra de navegación responsive
+│   └── <span style="color:#79d9f1;">footer.php</span>           ← Pie de página + scripts Bootstrap
+│
+└── <span style="color:#79d9f1;">assets/</span>
+    └── <span style="color:#79d9f1;">css/style.css</span>        ← Estilos personalizados + @media print</pre>
+
+            <h5 class="fw-semibold mb-3 mt-4">Flujo de operaciones principal</h5>
+            <div class="table-responsive">
+                <table class="table table-sm table-bordered">
+                    <thead class="db-table-head">
+                        <tr>
+                            <th>Paso</th>
+                            <th>Acción del usuario</th>
+                            <th>Proceso del sistema</th>
+                            <th>Resultado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>Se registra con nombre, email y contraseña</td>
+                            <td>Valida datos, aplica <code>password_hash(bcrypt)</code>, inserta en
+                                <code>usuarios</code></td>
+                            <td>Cuenta creada</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>Inicia sesión</td>
+                            <td>Verifica con <code>password_verify()</code>, crea sesión PHP, regenera ID de sesión</td>
+                            <td>Sesión activa</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>Ingresa texto a cifrar</td>
+                            <td>Genera IV aleatorio (16 bytes), cifra con AES-256-CBC, genera token SHA-256</td>
+                            <td>Texto cifrado + token mostrado</td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td>Guarda su token</td>
+                            <td>Almacena: texto_original, texto_cifrado, token, iv, usuario_id en BD</td>
+                            <td>Registro persistido</td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td>Ingresa token para descifrar</td>
+                            <td>Busca token filtrando por <code>usuario_id</code>, descifra con AES-256-CBC + IV</td>
+                            <td>Texto original recuperado</td>
+                        </tr>
+                        <tr>
+                            <td>6</td>
+                            <td>El sistema registra el intento</td>
+                            <td>Inserta en <code>historial_descifrado</code>: token, texto, estado, fecha</td>
+                            <td>Historial actualizado</td>
+                        </tr>
+                        <tr>
+                            <td>7</td>
+                            <td>Consulta su historial</td>
+                            <td>Consulta BD filtrando por <code>usuario_id</code> de la sesión activa</td>
+                            <td>Solo ve sus propios registros</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ===================== 5. DIAGRAMA DE CLASES ===================== -->
+        <section id="clases" class="section-card page-break">
+            <h2 class="section-title"><i class="bi bi-boxes me-2"></i>5. Diagrama de Clases</h2>
+            <p class="text-muted small mb-4">
+                La aplicación implementa un diseño orientado a responsabilidades. Las clases principales corresponden a
+                las entidades del dominio y los controladores de cada módulo funcional.
+            </p>
+
+            <!-- SVG diagram -->
+            <div class="uml-diagram-wrap overflow-auto">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 780"
+                    style="width:100%;min-width:700px;font-family:'Segoe UI',sans-serif;font-size:13px;">
+                    <!-- ========= USUARIO ========= -->
+                    <g>
+                        <rect x="30" y="30" width="200" height="200" rx="4" fill="#fff" stroke="#0d6efd"
+                            stroke-width="2" />
+                        <rect x="30" y="30" width="200" height="36" rx="4" fill="#0d6efd" />
+                        <rect x="30" y="60" width="200" height="6" fill="#0d6efd" />
+                        <text x="130" y="53" text-anchor="middle" fill="#fff" font-weight="700"
+                            font-size="13">«entidad»</text>
+                        <text x="130" y="70" text-anchor="middle" fill="#fff" font-weight="700"
+                            font-size="14">Usuario</text>
+                        <!-- atributos -->
+                        <line x1="30" y1="90" x2="230" y2="90" stroke="#0d6efd" stroke-width="1" />
+                        <text x="40" y="108" fill="#dc3545" font-size="12">- id: int (PK, AI)</text>
+                        <text x="40" y="126" fill="#dc3545" font-size="12">- nombre: string</text>
+                        <text x="40" y="144" fill="#dc3545" font-size="12">- email: string (UNIQUE)</text>
+                        <text x="40" y="162" fill="#dc3545" font-size="12">- password: string (hash)</text>
+                        <text x="40" y="180" fill="#dc3545" font-size="12">- created_at: datetime</text>
+                        <!-- métodos -->
+                        <line x1="30" y1="190" x2="230" y2="190" stroke="#0d6efd" stroke-width="1" />
+                        <text x="40" y="208" fill="#198754" font-size="12">+ registrar(): bool</text>
+                        <text x="40" y="226" fill="#198754" font-size="12">+ autenticar(): bool</text>
+                    </g>
+
+                    <!-- ========= TEXTO_CIFRADO ========= -->
+                    <g>
+                        <rect x="340" y="30" width="220" height="230" rx="4" fill="#fff" stroke="#0d6efd"
+                            stroke-width="2" />
+                        <rect x="340" y="30" width="220" height="36" rx="4" fill="#0d6efd" />
+                        <rect x="340" y="60" width="220" height="6" fill="#0d6efd" />
+                        <text x="450" y="53" text-anchor="middle" fill="#fff" font-weight="700"
+                            font-size="13">«entidad»</text>
+                        <text x="450" y="70" text-anchor="middle" fill="#fff" font-weight="700"
+                            font-size="14">TextoCifrado</text>
+                        <line x1="340" y1="90" x2="560" y2="90" stroke="#0d6efd" stroke-width="1" />
+                        <text x="350" y="108" fill="#dc3545" font-size="12">- id: int (PK, AI)</text>
+                        <text x="350" y="126" fill="#dc3545" font-size="12">- usuario_id: int (FK)</text>
+                        <text x="350" y="144" fill="#dc3545" font-size="12">- texto_original: text</text>
+                        <text x="350" y="162" fill="#dc3545" font-size="12">- texto_cifrado: text</text>
+                        <text x="350" y="180" fill="#dc3545" font-size="12">- token: string (UNIQUE)</text>
+                        <text x="350" y="198" fill="#dc3545" font-size="12">- iv: string</text>
+                        <text x="350" y="216" fill="#dc3545" font-size="12">- created_at: datetime</text>
+                        <line x1="340" y1="225" x2="560" y2="225" stroke="#0d6efd" stroke-width="1" />
+                        <text x="350" y="243" fill="#198754" font-size="12">+ guardar(): bool</text>
+                        <text x="350" y="261" fill="#198754" font-size="12">+ buscarPorToken(): self</text>
+                    </g>
+
+                    <!-- ========= HISTORIAL ========= -->
+                    <g>
+                        <rect x="660" y="30" width="210" height="230" rx="4" fill="#fff" stroke="#0d6efd"
+                            stroke-width="2" />
+                        <rect x="660" y="30" width="210" height="36" rx="4" fill="#0d6efd" />
+                        <rect x="660" y="60" width="210" height="6" fill="#0d6efd" />
+                        <text x="765" y="53" text-anchor="middle" fill="#fff" font-weight="700"
+                            font-size="13">«entidad»</text>
+                        <text x="765" y="70" text-anchor="middle" fill="#fff" font-weight="700"
+                            font-size="14">HistorialDescifrado</text>
+                        <line x1="660" y1="90" x2="870" y2="90" stroke="#0d6efd" stroke-width="1" />
+                        <text x="670" y="108" fill="#dc3545" font-size="12">- id: int (PK, AI)</text>
+                        <text x="670" y="126" fill="#dc3545" font-size="12">- usuario_id: int (FK)</text>
+                        <text x="670" y="144" fill="#dc3545" font-size="12">- token_usado: string</text>
+                        <text x="670" y="162" fill="#dc3545" font-size="12">- texto_original: text</text>
+                        <text x="670" y="180" fill="#dc3545" font-size="12">- descifrado_exitoso: bool</text>
+                        <text x="670" y="198" fill="#dc3545" font-size="12">- fecha_intento: datetime</text>
+                        <line x1="660" y1="210" x2="870" y2="210" stroke="#0d6efd" stroke-width="1" />
+                        <text x="670" y="228" fill="#198754" font-size="12">+ registrar(): bool</text>
+                        <text x="670" y="246" fill="#198754" font-size="12">+ obtenerPorUsuario(): array</text>
+                    </g>
+
+                    <!-- Relaciones 1-N: Usuario → TextoCifrado -->
+                    <line x1="230" y1="130" x2="340" y2="130" stroke="#6c757d" stroke-width="1.5"
+                        stroke-dasharray="5,3" />
+                    <text x="250" y="122" fill="#6c757d" font-size="11">1</text>
+                    <text x="316" y="122" fill="#6c757d" font-size="11">N</text>
+                    <polygon points="334,126 340,130 334,134" fill="#6c757d" />
+
+                    <!-- Relaciones 1-N: Usuario → Historial -->
+                    <line x1="230" y1="150" x2="650" y2="150" stroke="#6c757d" stroke-width="1.5"
+                        stroke-dasharray="5,3" />
+                    <line x1="650" y1="150" x2="660" y2="120" stroke="#6c757d" stroke-width="1.5"
+                        stroke-dasharray="5,3" />
+                    <text x="500" y="143" fill="#6c757d" font-size="11">1 ──────────────── N</text>
+                    <polygon points="654,123 660,120 657,129" fill="#6c757d" />
+
+                    <!-- ========= CONTROLADOR AUTH ========= -->
+                    <g>
+                        <rect x="30" y="340" width="200" height="185" rx="4" fill="#fff" stroke="#6f42c1"
+                            stroke-width="2" />
+                        <rect x="30" y="340" width="200" height="36" rx="4" fill="#6f42c1" />
+                        <text x="130" y="353" text-anchor="middle" fill="#fff" font-weight="700"
+                            font-size="13">«controlador»</text>
+                        <text x="130" y="368" text-anchor="middle" fill="#fff" font-weight="700"
+                            font-size="14">AuthController</text>
+                        <line x1="30" y1="380" x2="230" y2="380" stroke="#6f42c1" stroke-width="1" />
+                        <text x="40" y="398" fill="#6f42c1" font-size="12">auth/login.php</text>
+                        <text x="40" y="414" fill="#6f42c1" font-size="12">auth/register.php</text>
+                        <text x="40" y="430" fill="#6f42c1" font-size="12">auth/logout.php</text>
+                        <line x1="30" y1="440" x2="230" y2="440" stroke="#6f42c1" stroke-width="1" />
+                        <text x="40" y="458" fill="#198754" font-size="12">+ login(email, pwd): void</text>
+                        <text x="40" y="476" fill="#198754" font-size="12">+ registrar(datos): void</text>
+                        <text x="40" y="494" fill="#198754" font-size="12">+ logout(): void</text>
+                        <text x="40" y="512" fill="#198754" font-size="12">- authGuard(): void</text>
+                    </g>
+
+                    <!-- ========= CONTROLADOR CIFRADO ========= -->
+                    <g>
+                        <rect x="340" y="340" width="220" height="200" rx="4" fill="#fff" stroke="#6f42c1"
+                            stroke-width="2" />
+                        <rect x="340" y="340" width="220" height="36" rx="4" fill="#6f42c1" />
+                        <text x="450" y="353" text-anchor="middle" fill="#fff" font-weight="700"
+                            font-size="13">«controlador»</text>
+                        <text x="450" y="368" text-anchor="middle" fill="#fff" font-weight="700"
+                            font-size="14">CifradoController</text>
+                        <line x1="340" y1="380" x2="560" y2="380" stroke="#6f42c1" stroke-width="1" />
+                        <text x="350" y="398" fill="#6f42c1" font-size="12">app/encrypt.php</text>
+                        <line x1="340" y1="408" x2="560" y2="408" stroke="#6f42c1" stroke-width="1" />
+                        <text x="350" y="426" fill="#198754" font-size="12">+ cifrar(texto): array</text>
+                        <text x="350" y="444" fill="#198754" font-size="12">+ generarToken(): string</text>
+                        <text x="350" y="462" fill="#198754" font-size="12">- generarIV(): string</text>
+                        <text x="350" y="480" fill="#198754" font-size="12">- aes256Encrypt(txt): string</text>
+                        <text x="350" y="498" fill="#198754" font-size="12">- guardarBD(datos): bool</text>
+                        <text x="350" y="516" fill="#198754" font-size="12">+ mostrarResultado(): void</text>
+                    </g>
+
+                    <!-- ========= CONTROLADOR DESCIFRADO ========= -->
+                    <g>
+                        <rect x="660" y="340" width="210" height="220" rx="4" fill="#fff" stroke="#6f42c1"
+                            stroke-width="2" />
+                        <rect x="660" y="340" width="210" height="36" rx="4" fill="#6f42c1" />
+                        <text x="765" y="353" text-anchor="middle" fill="#fff" font-weight="700"
+                            font-size="13">«controlador»</text>
+                        <text x="765" y="368" text-anchor="middle" fill="#fff" font-weight="700"
+                            font-size="14">DescifradoController</text>
+                        <line x1="660" y1="380" x2="870" y2="380" stroke="#6f42c1" stroke-width="1" />
+                        <text x="670" y="398" fill="#6f42c1" font-size="12">app/decrypt.php</text>
+                        <text x="670" y="414" fill="#6f42c1" font-size="12">app/history.php</text>
+                        <line x1="660" y1="424" x2="870" y2="424" stroke="#6f42c1" stroke-width="1" />
+                        <text x="670" y="442" fill="#198754" font-size="12">+ descifrar(token): array</text>
+                        <text x="670" y="460" fill="#198754" font-size="12">+ validarToken(tok): bool</text>
+                        <text x="670" y="478" fill="#198754" font-size="12">- aes256Decrypt(): string</text>
+                        <text x="670" y="496" fill="#198754" font-size="12">- registrarIntento(): void</text>
+                        <text x="670" y="514" fill="#198754" font-size="12">+ obtenerHistorial(): array</text>
+                        <text x="670" y="532" fill="#198754" font-size="12">+ filtrarHistorial(): array</text>
+                    </g>
+
+                    <!-- ========= DB / PDO ========= -->
+                    <g>
+                        <rect x="340" y="620" width="220" height="130" rx="4" fill="#fff" stroke="#fd7e14"
+                            stroke-width="2" />
+                        <rect x="340" y="620" width="220" height="36" rx="4" fill="#fd7e14" />
+                        <text x="450" y="633" text-anchor="middle" fill="#fff" font-weight="700"
+                            font-size="13">«infraestructura»</text>
+                        <text x="450" y="648" text-anchor="middle" fill="#fff" font-weight="700"
+                            font-size="14">DatabaseConnection</text>
+                        <line x1="340" y1="660" x2="560" y2="660" stroke="#fd7e14" stroke-width="1" />
+                        <text x="350" y="678" fill="#dc3545" font-size="12">- pdo: PDO (singleton)</text>
+                        <text x="350" y="694" fill="#dc3545" font-size="12">- ENCRYPTION_KEY: const</text>
+                        <line x1="340" y1="700" x2="560" y2="700" stroke="#fd7e14" stroke-width="1" />
+                        <text x="350" y="718" fill="#198754" font-size="12">+ getDB(): PDO</text>
+                        <text x="350" y="734" fill="#198754" font-size="12">+ query(sql, params): stmt</text>
+                    </g>
+
+                    <!-- Relaciones Controladores → Entidades (uso) -->
+                    <line x1="130" y1="340" x2="130" y2="230" stroke="#adb5bd" stroke-width="1.5"
+                        stroke-dasharray="4,3" />
+                    <polygon points="126,236 130,230 134,236" fill="#adb5bd" />
+
+                    <line x1="450" y1="340" x2="450" y2="295" stroke="#adb5bd" stroke-width="1.5"
+                        stroke-dasharray="4,3" />
+                    <polygon points="446,301 450,295 454,301" fill="#adb5bd" />
+
+                    <line x1="765" y1="340" x2="765" y2="265" stroke="#adb5bd" stroke-width="1.5"
+                        stroke-dasharray="4,3" />
+                    <polygon points="761,271 765,265 769,271" fill="#adb5bd" />
+
+                    <!-- Controladores → DB -->
+                    <line x1="350" y1="540" x2="420" y2="620" stroke="#fd7e14" stroke-width="1.5"
+                        stroke-dasharray="4,3" />
+                    <line x1="450" y1="540" x2="450" y2="620" stroke="#fd7e14" stroke-width="1.5"
+                        stroke-dasharray="4,3" />
+                    <line x1="680" y1="560" x2="520" y2="620" stroke="#fd7e14" stroke-width="1.5"
+                        stroke-dasharray="4,3" />
+
+                    <!-- Leyenda -->
+                    <rect x="30" y="620" width="265" height="110" rx="4" fill="#f8f9fa" stroke="#dee2e6"
+                        stroke-width="1" />
+                    <text x="40" y="642" fill="#212529" font-weight="700" font-size="12">Leyenda</text>
+                    <line x1="40" y1="650" x2="90" y2="650" stroke="#6c757d" stroke-width="1.5"
+                        stroke-dasharray="5,3" />
+                    <text x="98" y="654" fill="#6c757d" font-size="11">Relación de uso / dependencia</text>
+                    <line x1="40" y1="670" x2="90" y2="670" stroke="#6c757d" stroke-width="1.5" />
+                    <polygon points="84,666 90,670 84,674" fill="#6c757d" />
+                    <text x="98" y="674" fill="#6c757d" font-size="11">Asociación 1–N</text>
+                    <rect x="40" y="685" width="14" height="10" fill="#0d6efd" rx="2" />
+                    <text x="62" y="695" fill="#6c757d" font-size="11">Entidad (base de datos)</text>
+                    <rect x="40" y="703" width="14" height="10" fill="#6f42c1" rx="2" />
+                    <text x="62" y="713" fill="#6c757d" font-size="11">Controlador (lógica PHP)</text>
+                    <rect x="40" y="721" width="14" height="10" fill="#fd7e14" rx="2" />
+                    <text x="62" y="731" fill="#6c757d" font-size="11">Infraestructura (DB/PDO)</text>
+                </svg>
+            </div>
+
+            <div class="row mt-4 g-3">
+                <div class="col-md-6">
+                    <h6 class="fw-semibold">Convenciones utilizadas</h6>
+                    <ul class="small">
+                        <li><span class="text-danger fw-semibold">Atributos privados (–)</span>: solo accesibles dentro
+                            de la clase</li>
+                        <li><span class="text-success fw-semibold">Métodos públicos (+)</span>: interfaz externa de la
+                            clase</li>
+                        <li><strong>«entidad»</strong>: clase mapeada a tabla en BD</li>
+                        <li><strong>«controlador»</strong>: clase con lógica de negocio</li>
+                        <li><strong>«infraestructura»</strong>: clase de acceso a datos</li>
+                    </ul>
+                </div>
+                <div class="col-md-6">
+                    <h6 class="fw-semibold">Patrón Singleton — DatabaseConnection</h6>
+                    <p class="small">La clase <code>DatabaseConnection</code> (implementada en
+                        <code>config/db.php</code>) usa
+                        el patrón <strong>Singleton</strong> a través de una variable estática <code>$pdo</code>,
+                        garantizando
+                        una única instancia de conexión PDO durante todo el ciclo de vida de la petición HTTP.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== 6. BASE DE DATOS ===================== -->
+        <section id="base-datos" class="section-card page-break">
+            <h2 class="section-title"><i class="bi bi-database-fill me-2"></i>6. Diseño de Base de Datos</h2>
+            <p>Motor: <strong>MySQL 8.0</strong> — Charset: <strong>UTF8MB4</strong> — Motor de tablas:
+                <strong>InnoDB</strong></p>
+
+            <h5 class="fw-semibold mb-3">Diagrama Entidad–Relación</h5>
+            <div class="overflow-auto mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320"
+                    style="width:100%;min-width:600px;font-family:'Courier New',monospace;font-size:12px;">
+                    <!-- usuarios -->
+                    <rect x="20" y="20" width="200" height="195" rx="4" fill="#fff" stroke="#0d6efd" stroke-width="2" />
+                    <rect x="20" y="20" width="200" height="30" rx="4" fill="#0d6efd" />
+                    <text x="120" y="40" text-anchor="middle" fill="#fff" font-weight="700"
+                        font-size="13">usuarios</text>
+                    <text x="30" y="68" fill="#212529">🔑 id INT (PK)</text>
+                    <text x="30" y="86" fill="#212529"> nombre VARCHAR(100)</text>
+                    <text x="30" y="104" fill="#212529"> email VARCHAR(150) UQ</text>
+                    <text x="30" y="122" fill="#212529"> password VARCHAR(255)</text>
+                    <text x="30" y="140" fill="#212529"> created_at DATETIME</text>
+
+                    <!-- textos_cifrados -->
+                    <rect x="300" y="20" width="215" height="255" rx="4" fill="#fff" stroke="#198754"
+                        stroke-width="2" />
+                    <rect x="300" y="20" width="215" height="30" rx="4" fill="#198754" />
+                    <text x="407" y="40" text-anchor="middle" fill="#fff" font-weight="700"
+                        font-size="13">textos_cifrados</text>
+                    <text x="310" y="68" fill="#212529">🔑 id INT (PK)</text>
+                    <text x="310" y="86" fill="#212529">🔗 usuario_id INT (FK)</text>
+                    <text x="310" y="104" fill="#212529"> texto_original TEXT</text>
+                    <text x="310" y="122" fill="#212529"> texto_cifrado TEXT</text>
+                    <text x="310" y="140" fill="#212529"> token VARCHAR(64) UQ</text>
+                    <text x="310" y="158" fill="#212529"> iv VARCHAR(64)</text>
+                    <text x="310" y="176" fill="#212529"> created_at DATETIME</text>
+
+                    <!-- historial_descifrado -->
+                    <rect x="590" y="20" width="190" height="235" rx="4" fill="#fff" stroke="#6f42c1"
+                        stroke-width="2" />
+                    <rect x="590" y="20" width="190" height="30" rx="4" fill="#6f42c1" />
+                    <text x="685" y="40" text-anchor="middle" fill="#fff" font-weight="700"
+                        font-size="13">historial_descifrado</text>
+                    <text x="600" y="68" fill="#212529">🔑 id INT (PK)</text>
+                    <text x="600" y="86" fill="#212529">🔗 usuario_id INT (FK)</text>
+                    <text x="600" y="104" fill="#212529"> token_usado VARCHAR(64)</text>
+                    <text x="600" y="122" fill="#212529"> texto_original TEXT</text>
+                    <text x="600" y="140" fill="#212529"> descifrado_exitoso INT</text>
+                    <text x="600" y="158" fill="#212529"> fecha_intento DATETIME</text>
+
+                    <!-- Relación 1:N usuarios → textos_cifrados -->
+                    <line x1="220" y1="100" x2="300" y2="100" stroke="#6c757d" stroke-width="2" />
+                    <text x="228" y="95" fill="#0d6efd" font-size="11" font-weight="700">1</text>
+                    <text x="278" y="95" fill="#198754" font-size="11" font-weight="700">N</text>
+                    <polygon points="294,96 300,100 294,104" fill="#6c757d" />
+
+                    <!-- Relación 1:N usuarios → historial -->
+                    <line x1="220" y1="130" x2="260" y2="130" stroke="#6c757d" stroke-width="2" />
+                    <line x1="260" y1="130" x2="260" y2="200" stroke="#6c757d" stroke-width="2" />
+                    <line x1="260" y1="200" x2="300" y2="260" stroke="#6c757d" stroke-width="2" />
+                    <line x1="300" y1="260" x2="580" y2="260" stroke="#6c757d" stroke-width="2" />
+                    <line x1="580" y1="260" x2="640" y2="110" stroke="#6c757d" stroke-width="2" />
+                    <line x1="640" y1="110" x2="590" y2="110" stroke="#6c757d" stroke-width="2" />
+                    <text x="225" y="125" fill="#0d6efd" font-size="11" font-weight="700">1</text>
+                    <text x="590" y="106" fill="#6f42c1" font-size="11" font-weight="700">N</text>
+                    <polygon points="596,106 590,110 596,114" fill="#6c757d" />
+
+                    <!-- Cardinalidad texto -->
+                    <text x="310" y="295" text-anchor="middle" fill="#198754" font-size="11">ON DELETE CASCADE</text>
+                    <text x="640" y="295" text-anchor="middle" fill="#6f42c1" font-size="11">ON DELETE CASCADE</text>
+                </svg>
+            </div>
+
+            <h5 class="fw-semibold mb-3">Descripción de tablas</h5>
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <div class="card border-primary h-100">
+                        <div class="card-header bg-primary text-white fw-bold small">usuarios</div>
+                        <div class="card-body small">
+                            <p>Almacena los datos de registro de cada persona. La contraseña nunca se guarda en texto
+                                plano; siempre se usa <code>password_hash(bcrypt)</code>.</p>
+                            <p class="mb-0"><strong>Índice único</strong>: <code>email</code></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card border-success h-100">
+                        <div class="card-header bg-success text-white fw-bold small">textos_cifrados</div>
+                        <div class="card-body small">
+                            <p>Guarda cada texto cifrado con su IV único. El campo <code>token</code> tiene índice
+                                UNIQUE para búsquedas O(1). Se relaciona con <code>usuarios</code> via FK.</p>
+                            <p class="mb-0"><strong>Índice único</strong>: <code>token</code></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100" style="border-color:#6f42c1;">
+                        <div class="card-header text-white fw-bold small" style="background:#6f42c1;">
+                            historial_descifrado</div>
+                        <div class="card-body small">
+                            <p>Registra todos los intentos de descifrado. El campo <code>descifrado_exitoso</code> (0/1)
+                                indica si el intento fue exitoso. <code>texto_original</code> puede ser NULL si el token
+                                no existe.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== 7. TECNOLOGÍAS ===================== -->
+        <section id="tecnologias" class="section-card page-break-avoid">
+            <h2 class="section-title"><i class="bi bi-cpu-fill me-2"></i>7. Tecnologías Utilizadas</h2>
+            <div class="table-responsive">
+                <table class="table table-bordered table-sm align-middle">
+                    <thead class="db-table-head">
+                        <tr>
+                            <th>Capa</th>
+                            <th>Tecnología</th>
+                            <th>Versión</th>
+                            <th>Uso</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td rowspan="4" class="text-center fw-bold text-success align-middle">Backend</td>
+                            <td>PHP</td>
+                            <td>8.3</td>
+                            <td>Lógica de negocio, cifrado, sesiones, renderizado de vistas</td>
+                        </tr>
+                        <tr>
+                            <td>OpenSSL</td>
+                            <td>Nativo PHP</td>
+                            <td>Cifrado/descifrado AES-256-CBC con IV aleatorio</td>
+                        </tr>
+                        <tr>
+                            <td>PDO (PHP Data Objects)</td>
+                            <td>Nativa PHP</td>
+                            <td>Acceso seguro a MySQL con prepared statements</td>
+                        </tr>
+                        <tr>
+                            <td>PHP Built-in Server</td>
+                            <td>8.3</td>
+                            <td>Servidor web de desarrollo en localhost:80</td>
+                        </tr>
+                        <tr>
+                            <td rowspan="3" class="text-center fw-bold text-primary align-middle">Frontend</td>
+                            <td>Bootstrap</td>
+                            <td>5.3.2</td>
+                            <td>Layout responsive, componentes UI, tabla, badges, tabs</td>
+                        </tr>
+                        <tr>
+                            <td>Bootstrap Icons</td>
+                            <td>1.11.3</td>
+                            <td>Iconografía vectorial SVG</td>
+                        </tr>
+                        <tr>
+                            <td>JavaScript (ES6+)</td>
+                            <td>Nativo</td>
+                            <td>Clipboard API, filtro de tablas, toggle de contraseña</td>
+                        </tr>
+                        <tr>
+                            <td rowspan="2" class="text-center fw-bold text-warning align-middle">Base de datos</td>
+                            <td>MySQL</td>
+                            <td>8.0.45</td>
+                            <td>Motor principal de base de datos relacional</td>
+                        </tr>
+                        <tr>
+                            <td>InnoDB</td>
+                            <td>—</td>
+                            <td>Motor de tablas con soporte de transacciones y FK</td>
+                        </tr>
+                        <tr>
+                            <td class="text-center fw-bold align-middle" style="color:#6f42c1;">Criptografía</td>
+                            <td>AES-256-CBC</td>
+                            <td>—</td>
+                            <td>Cifrado simétrico con clave de 256 bits e IV único por texto</td>
+                        </tr>
+                        <tr>
+                            <td class="text-center fw-bold align-middle" style="color:#6f42c1;"></td>
+                            <td>SHA-256 (hash)</td>
+                            <td>—</td>
+                            <td>Generación de token único + hash de contraseñas (bcrypt)</td>
+                        </tr>
+                        <tr>
+                            <td class="text-center fw-bold align-middle">SO</td>
+                            <td>Ubuntu</td>
+                            <td>24.04 LTS</td>
+                            <td>Sistema operativo del servidor local</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ===================== 8. SEGURIDAD ===================== -->
+        <section id="seguridad" class="section-card page-break-avoid">
+            <h2 class="section-title"><i class="bi bi-shield-check-fill me-2"></i>8. Seguridad Implementada</h2>
+            <p class="text-muted small">Medidas aplicadas contra las vulnerabilidades del <strong>OWASP Top 10</strong>:
+            </p>
+            <div class="table-responsive">
+                <table class="table table-bordered table-sm align-middle">
+                    <thead class="db-table-head">
+                        <tr>
+                            <th>Amenaza OWASP</th>
+                            <th>Medida implementada</th>
+                            <th>Referencia en código</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="badge bg-danger">A01 — Control de acceso</span></td>
+                            <td>Guard de autenticación en todas las páginas protegidas. Filtro por
+                                <code>usuario_id</code> en consultas SQL.</td>
+                            <td><code>includes/auth_guard.php</code></td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge bg-danger">A02 — Fallos criptográficos</span></td>
+                            <td>AES-256-CBC con IV aleatorio por texto. Contraseñas con bcrypt. Clave de 256 bits.</td>
+                            <td><code>app/encrypt.php</code>, <code>config/db.php</code></td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge bg-danger">A03 — Inyección</span></td>
+                            <td>PDO con <strong>prepared statements</strong> en todas las consultas SQL. Cero
+                                concatenaciones SQL.</td>
+                            <td>Todos los archivos PHP</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge bg-warning text-dark">A07 — Fallos de autenticación</span></td>
+                            <td>Regeneración de ID de sesión post-login (<code>session_regenerate_id(true)</code>) para
+                                prevenir fijación.</td>
+                            <td><code>auth/login.php</code></td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge bg-warning text-dark">A03 — XSS</span></td>
+                            <td>Toda salida HTML se escapa con <code>htmlspecialchars()</code>. No se usa
+                                <code>echo $_POST[x]</code> directamente.</td>
+                            <td>Todas las vistas PHP</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge bg-secondary">A05 — Configuración insegura</span></td>
+                            <td>Validación de formato de token con <code>preg_match('/^[a-f0-9]{64}$/')</code> antes de
+                                consultar BD.</td>
+                            <td><code>app/decrypt.php</code></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ===================== 9. CAPTURAS ===================== -->
+        <section id="pantallas" class="section-card page-break">
+            <h2 class="section-title"><i class="bi bi-display-fill me-2"></i>9. Capturas del Sistema Funcionando</h2>
+            <p class="text-muted small">Servidor: <strong>http://localhost:80</strong> — PHP 8.3 Built-in Server + MySQL
+                8.0</p>
+
+            <div class="row g-4">
+
+                <div class="col-12">
+                    <h5 class="fw-semibold">9.1 — Registro de usuario (<code>/auth/register.php</code>)</h5>
+                    <div class="screen-placeholder mb-2" style="min-height:280px;">
+                        <i class="bi bi-image" style="font-size:2.5rem;"></i>
+                        <span class="mt-2 fw-semibold">[ Pegar captura de pantalla aquí ]</span>
+                        <span class="small">Formulario de registro con validación</span>
+                    </div>
+                    <p class="small text-muted">El formulario solicita nombre, correo electrónico, contraseña y
+                        confirmación. Valida que el correo sea único y que las contraseñas coincidan. La contraseña se
+                        almacena con hash bcrypt.</p>
+                </div>
+
+                <div class="col-12 page-break-avoid">
+                    <h5 class="fw-semibold">9.2 — Inicio de sesión (<code>/auth/login.php</code>)</h5>
+                    <div class="screen-placeholder mb-2" style="min-height:260px;">
+                        <i class="bi bi-image" style="font-size:2.5rem;"></i>
+                        <span class="mt-2 fw-semibold">[ Pegar captura de pantalla aquí ]</span>
+                        <span class="small">Formulario de login con toggle de contraseña</span>
+                    </div>
+                    <p class="small text-muted">Pantalla de autenticación con toggle para mostrar/ocultar contraseña.
+                        Muestra mensaje de error si las credenciales son incorrectas.</p>
+                </div>
+
+                <div class="col-12 page-break">
+                    <h5 class="fw-semibold">9.3 — Cifrado de texto (<code>/app/encrypt.php</code>)</h5>
+                    <div class="screen-placeholder mb-2" style="min-height:340px;">
+                        <i class="bi bi-image" style="font-size:2.5rem;"></i>
+                        <span class="mt-2 fw-semibold">[ Pegar captura de pantalla aquí ]</span>
+                        <span class="small">Formulario + resultado con token generado visible</span>
+                    </div>
+                    <p class="small text-muted">El usuario ingresa texto, hace clic en "Cifrar texto". El sistema
+                        devuelve el token de 64 caracteres y el texto cifrado. Incluye botón para copiar el token al
+                        portapapeles con feedback visual.</p>
+                </div>
+
+                <div class="col-12 page-break-avoid">
+                    <h5 class="fw-semibold">9.4 — Descifrado con token (<code>/app/decrypt.php</code>)</h5>
+                    <div class="screen-placeholder mb-2" style="min-height:320px;">
+                        <i class="bi bi-image" style="font-size:2.5rem;"></i>
+                        <span class="mt-2 fw-semibold">[ Pegar captura de pantalla aquí ]</span>
+                        <span class="small">Resultado de descifrado mostrando texto original, autor y token</span>
+                    </div>
+                    <p class="small text-muted">El usuario pega su token en el campo de entrada. Si el token le
+                        pertenece, el sistema devuelve el texto original descifrado, el nombre del autor y el token
+                        utilizado. El intento queda registrado automáticamente.</p>
+                </div>
+
+                <div class="col-12 page-break">
+                    <h5 class="fw-semibold">9.5 — Historial personal (<code>/app/history.php</code>)</h5>
+                    <div class="screen-placeholder mb-2" style="min-height:360px;">
+                        <i class="bi bi-image" style="font-size:2.5rem;"></i>
+                        <span class="mt-2 fw-semibold">[ Pegar captura de pantalla aquí ]</span>
+                        <span class="small">Pestañas con tabla de intentos de descifrado y textos cifrados
+                            creados</span>
+                    </div>
+                    <p class="small text-muted">Vista con dos pestañas: (1) <strong>Intentos de descifrado</strong> —
+                        muestra token, texto original, estado (exitoso/fallido) y fecha/hora; (2) <strong>Textos
+                            cifrados</strong> — lista todos los textos que el usuario ha cifrado con sus respectivos
+                        tokens y fechas. Solo se muestran los registros del usuario autenticado.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ===================== 10. REPOSITORIO ===================== -->
+        <section id="repositorio" class="section-card page-break-avoid">
+            <h2 class="section-title"><i class="bi bi-github me-2"></i>10. URL del Repositorio</h2>
+            <div class="p-4 bg-dark text-light rounded d-flex align-items-center gap-3">
+                <i class="bi bi-github" style="font-size:2.5rem;"></i>
+                <div>
+                    <div class="small text-warning mb-1">Repositorio del código fuente</div>
+                    <div class="fw-bold fs-5 font-monospace">
+                        https://github.com/[ tu-usuario ]/cifratoken
+                    </div>
+                    <div class="small text-white-50 mt-1">
+                        Rama principal: <code>main</code> &nbsp;|&nbsp; Servidor local: <code>http://localhost:80</code>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-3 row g-3">
+                <div class="col-md-6">
+                    <h6 class="fw-semibold">Cómo clonar y ejecutar</h6>
+                    <pre class="bg-light border rounded p-3 small">git clone https://github.com/[usuario]/cifratoken
+cd cifratoken
+
+# Crear la base de datos
+sudo mysql -u root &lt; schema.sql
+
+# Iniciar el servidor
+sudo php -S localhost:80</pre>
+                </div>
+                <div class="col-md-6">
+                    <h6 class="fw-semibold">Requisitos del sistema</h6>
+                    <ul class="small">
+                        <li>PHP 8.0+ con extensiones: <code>pdo_mysql</code>, <code>openssl</code></li>
+                        <li>MySQL 8.0 / MariaDB 10.6+</li>
+                        <li>Navegador moderno con soporte ES6+</li>
+                        <li>Conexión a internet (para Bootstrap CDN) o descarga local</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== 11. CONCLUSIONES ===================== -->
+        <section id="conclusiones" class="section-card page-break-avoid">
+            <h2 class="section-title"><i class="bi bi-check2-all me-2"></i>11. Conclusiones</h2>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <div class="req-item">
+                        Se desarrolló exitosamente una aplicación web completa que implementa todas las funcionalidades
+                        requeridas: cifrado, almacenamiento, generación de token, descifrado e historial personal.
+                    </div>
+                    <div class="req-item">
+                        Se implementó un sistema de autenticación seguro con hash bcrypt y protección contra fijación de
+                        sesión, garantizando la privacidad de los datos de cada usuario.
+                    </div>
+                    <div class="req-item">
+                        El uso de AES-256-CBC con IV aleatorio por cada cifrado garantiza que textos idénticos produzcan
+                        resultados diferentes, aumentando la seguridad del sistema.
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="req-item">
+                        La implementación de PDO con prepared statements elimina el riesgo de inyección SQL, aplicando
+                        las buenas prácticas de seguridad de OWASP Top 10.
+                    </div>
+                    <div class="req-item">
+                        La arquitectura modular del código facilita el mantenimiento y extensión del sistema. La
+                        separación de responsabilidades entre capas permite agregar funcionalidades sin modificar el
+                        resto.
+                    </div>
+                    <div class="req-item">
+                        Bootstrap 5 permite una interfaz completamente responsive que funciona en cualquier dispositivo,
+                        mejorando la experiencia del usuario.
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-4 p-3 bg-primary bg-opacity-10 border border-primary rounded">
+                <h6 class="fw-bold text-primary">Posibles mejoras futuras</h6>
+                <div class="row">
+                    <div class="col-md-6">
+                        <ul class="small mb-0">
+                            <li>Expiración de tokens con fecha/hora límite</li>
+                            <li>Compartir token con otros usuarios específicos</li>
+                            <li>Exportar historial en CSV/PDF</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <ul class="small mb-0">
+                            <li>Autenticación de dos factores (2FA)</li>
+                            <li>API REST para integración con otras apps</li>
+                            <li>Cifrado asimétrico RSA opcional</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-4 border-top pt-3 text-center text-muted small">
+                <strong>CifraToken</strong> — Sistema Web de Cifrado con Token &nbsp;|&nbsp;
+                Desarrollado con PHP 8.3, MySQL 8.0 y Bootstrap 5.3 &nbsp;|&nbsp;
+                Abril 2026
+            </div>
+        </section>
+
+    </div><!-- /main-content -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Resaltar link activo en sidebar según scroll
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.sidebar .nav-link');
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(s => {
+                if (window.scrollY >= s.offsetTop - 80) current = s.id;
+            });
+            navLinks.forEach(l => {
+                l.classList.toggle('active', l.getAttribute('href') === '#' + current);
+            });
+        });
+    </script>
+</body>
+
+</html>
