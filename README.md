@@ -38,8 +38,14 @@ decifrar_token/
 ## 🚀 Instalación
 
 ### Requisitos
-- PHP 8.0+ con extensiones `pdo_mysql` y `openssl`
+- PHP 8.3 con extensiones `pdo_mysql` y `openssl`
 - MySQL 8.0+
+
+### Instalar PHP 8.3 (Ubuntu/Debian)
+
+```bash
+sudo apt update && sudo apt install -y php8.3 php8.3-mysql php8.3-cli
+```
 
 ### Pasos
 
@@ -54,11 +60,14 @@ sudo mysql -u root < schema.sql
 # 3. Configurar credenciales en config/db.php
 #    Editar DB_USER, DB_PASS y ENCRYPTION_KEY
 
-# 4. Iniciar el servidor
-sudo php -S localhost:80
+# 4. Iniciar el servidor web
+php -S localhost:80
 ```
 
 Abre **http://localhost** en tu navegador.
+
+> **Nota:** Si el puerto 80 requiere permisos de superusuario, usa `sudo php -S localhost:80`  
+> o cambia a un puerto alto: `php -S localhost:8080` y accede en `http://localhost:8080`
 
 ## 🔒 Seguridad
 
